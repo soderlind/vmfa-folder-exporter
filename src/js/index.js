@@ -9,10 +9,10 @@ import { ExporterDashboard } from './components/ExporterDashboard';
 
 import '../styles/admin.scss';
 
-const root = document.getElementById('vmfa-folder-exporter-app');
+const root = document.getElementById( 'vmfa-folder-exporter-app' );
 
-if (root) {
-	createRoot(root).render(
+if ( root ) {
+	createRoot( root ).render(
 		<StrictMode>
 			<ExporterDashboard />
 		</StrictMode>
