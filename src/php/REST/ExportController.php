@@ -206,7 +206,7 @@ class ExportController extends WP_REST_Controller {
 		}
 
 		// Verify ownership.
-		if ( (int) $export[ 'user_id' ] !== get_current_user_id() && ! current_user_can( 'manage_options' ) ) {
+		if ( get_current_user_id() !== (int) $export['user_id'] && ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error(
 				'rest_forbidden',
 				__( 'You do not have permission to view this export.', 'vmfa-folder-exporter' ),
@@ -216,7 +216,7 @@ class ExportController extends WP_REST_Controller {
 
 		// Don't expose the server file path in the response.
 		$response = $export;
-		unset( $response[ 'file_path' ] );
+		unset( $response['file_path'] );
 
 		return new WP_REST_Response( $response );
 	}
@@ -234,15 +234,21 @@ class ExportController extends WP_REST_Controller {
 		$is_admin = current_user_can( 'manage_options' );
 
 		// Filter to user's own exports unless admin.
-		$filtered = array_filter( $exports, function ( $export ) use ( $user_id, $is_admin ) {
-			return $is_admin || (int) ( $export[ 'user_id' ] ?? 0 ) === $user_id;
-		} );
+		$filtered = array_filter(
+			$exports,
+			function ( $export ) use ( $user_id, $is_admin ) {
+				return $is_admin || (int) ( $export['user_id'] ?? 0 ) === $user_id;
+			}
+		);
 
 		// Remove file_path from each export.
-		$safe_exports = array_map( function ( $export ) {
-			unset( $export[ 'file_path' ] );
-			return $export;
-		}, array_values( $filtered ) );
+		$safe_exports = array_map(
+			function ( $export ) {
+				unset( $export['file_path'] );
+				return $export;
+			},
+			array_values( $filtered )
+		);
 
 		return new WP_REST_Response( $safe_exports );
 	}
@@ -266,7 +272,7 @@ class ExportController extends WP_REST_Controller {
 		}
 
 		// Verify ownership.
-		if ( (int) $export[ 'user_id' ] !== get_current_user_id() && ! current_user_can( 'manage_options' ) ) {
+		if ( get_current_user_id() !== (int) $export['user_id'] && ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error(
 				'rest_forbidden',
 				__( 'You do not have permission to delete this export.', 'vmfa-folder-exporter' ),
@@ -298,7 +304,7 @@ class ExportController extends WP_REST_Controller {
 		}
 
 		// Verify ownership.
-		if ( (int) $export[ 'user_id' ] !== get_current_user_id() && ! current_user_can( 'manage_options' ) ) {
+		if ( get_current_user_id() !== (int) $export['user_id'] && ! current_user_can( 'manage_options' ) ) {
 			return new WP_Error(
 				'rest_forbidden',
 				__( 'You do not have permission to download this export.', 'vmfa-folder-exporter' ),
@@ -306,7 +312,7 @@ class ExportController extends WP_REST_Controller {
 			);
 		}
 
-		if ( 'complete' !== $export[ 'status' ] ) {
+		if ( 'complete' !== $export['status'] ) {
 			return new WP_Error(
 				'not_ready',
 				__( 'Export is not yet complete.', 'vmfa-folder-exporter' ),
@@ -314,7 +320,7 @@ class ExportController extends WP_REST_Controller {
 			);
 		}
 
-		$file_path = $export[ 'file_path' ] ?? '';
+		$file_path = $export['file_path'] ?? '';
 		if ( empty( $file_path ) || ! file_exists( $file_path ) ) {
 			return new WP_Error(
 				'file_missing',
@@ -323,7 +329,7 @@ class ExportController extends WP_REST_Controller {
 			);
 		}
 
-		$file_name = $export[ 'file_name' ] ?? 'export.zip';
+		$file_name = $export['file_name'] ?? 'export.zip';
 
 		// Stream the file.
 		header( 'Content-Type: application/zip' );

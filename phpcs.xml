@@ -24,6 +24,11 @@
 		<exclude name="Universal.Operators.DisallowShortTernary"/>
 	</rule>
 
+	<!-- Class files under src/php follow PSR-4 naming (Composer autoload). -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>./src/php/*</exclude-pattern>
+	</rule>
+
 	<!-- WordPress VIP compatibility (non-VIP, but follow best practices) -->
 	<rule ref="WordPress-Extra"/>
 

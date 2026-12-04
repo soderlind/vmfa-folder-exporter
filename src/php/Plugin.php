@@ -23,22 +23,57 @@ use VmfaFolderExporter\Services\CleanupService;
  */
 final class Plugin extends AbstractPlugin {
 
-	private ?ExportService $export_service   = null;
-	private ?ManifestService $manifest_service = null;
-	private ?CleanupService $cleanup_service  = null;
-	private ?SettingsTab $settings_tab       = null;
+	/**
+	 * Export service instance.
+	 *
+	 * @var ExportService|null
+	 */
+	private ?ExportService $export_service = null;
 
-	/** @inheritDoc */
+	/**
+	 * Manifest service instance.
+	 *
+	 * @var ManifestService|null
+	 */
+	private ?ManifestService $manifest_service = null;
+
+	/**
+	 * Cleanup service instance.
+	 *
+	 * @var CleanupService|null
+	 */
+	private ?CleanupService $cleanup_service = null;
+
+	/**
+	 * Settings tab instance.
+	 *
+	 * @var SettingsTab|null
+	 */
+	private ?SettingsTab $settings_tab = null;
+
+	/**
+	 * Get the plugin text domain.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_text_domain(): string {
 		return 'vmfa-folder-exporter';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the main plugin file path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_plugin_file(): string {
 		return VMFA_FOLDER_EXPORTER_FILE;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Initialize plugin services.
+	 *
+	 * @inheritDoc
+	 */
 	protected function init_services(): void {
 		$this->manifest_service = new ManifestService();
 		$this->cleanup_service  = new CleanupService();
@@ -46,7 +81,11 @@ final class Plugin extends AbstractPlugin {
 		$this->settings_tab     = new SettingsTab();
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Register WordPress hooks.
+	 *
+	 * @inheritDoc
+	 */
 	protected function init_hooks(): void {
 		// Admin hooks.
 		if ( is_admin() ) {
@@ -70,7 +109,11 @@ final class Plugin extends AbstractPlugin {
 		add_action( 'init', array( $this->cleanup_service, 'schedule_cleanup' ), 20 );
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Register WP-CLI commands.
+	 *
+	 * @inheritDoc
+	 */
 	protected function init_cli(): void {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command(
@@ -90,10 +133,20 @@ final class Plugin extends AbstractPlugin {
 		$export_controller->register_routes();
 	}
 
+	/**
+	 * Get the export service.
+	 *
+	 * @return ExportService
+	 */
 	public function get_export_service(): ExportService {
 		return $this->export_service;
 	}
 
+	/**
+	 * Get the manifest service.
+	 *
+	 * @return ManifestService
+	 */
 	public function get_manifest_service(): ManifestService {
 		return $this->manifest_service;
 	}
