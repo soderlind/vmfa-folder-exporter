@@ -81,6 +81,7 @@ $vmfa-radius-sm: var(--wpds-border-radius-sm);
 	}
 
 	&__export-button {
+
 		.components-notice {
 			margin-bottom: 12px;
 		}
@@ -91,6 +92,7 @@ $vmfa-radius-sm: var(--wpds-border-radius-sm);
 		margin-top: 16px;
 
 		&--complete {
+
 			.components-notice {
 				margin-bottom: 12px;
 			}
@@ -144,7 +146,7 @@ $vmfa-radius-sm: var(--wpds-border-radius-sm);
 			padding: 4px;
 
 			svg {
-				fill: currentColor;
+				fill: currentcolor;
 			}
 
 			&.is-destructive:hover {
