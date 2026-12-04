@@ -1,10 +1,10 @@
 === Virtual Media Folders — Folder Exporter ===
 Contributors: PerS
 Tags: media, export, zip, folders, virtual-media-folders
-Requires at least: 6.8
+Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ Yes. The ZIP contains the actual media files organised in the same folder hierar
 3. Export history with download and delete actions.
 
 == Changelog ==
+
+= 1.4.2 =
+* Changed: Minimum WordPress version is now 7.0.
+* Changed: Updated dependencies, including Action Scheduler 4.
 
 = 1.4.1 =
 * Changed: Tested up to WordPress 7.2.
