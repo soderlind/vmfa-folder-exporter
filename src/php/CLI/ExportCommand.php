@@ -99,7 +99,7 @@ class ExportCommand {
 	 * @param array $assoc_args Named arguments.
 	 */
 	public function folder( array $args, array $assoc_args ): void {
-		$folder_id        = (int) $args[ 0 ];
+		$folder_id        = (int) $args[0];
 		$include_children = ! Utils\get_flag_value( $assoc_args, 'no-children', false );
 		$include_manifest = ! Utils\get_flag_value( $assoc_args, 'no-manifest', false );
 
@@ -148,7 +148,7 @@ class ExportCommand {
 			$output_path,
 			$include_children,
 			$include_manifest,
-			function ( int $processed, int $total_count ) use ( $progress ) {
+			function ( int $processed, int $total_count ) use ( $progress ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Signature required by build_zip_sync() progress callback.
 				$progress->tick();
 			}
 		);
@@ -197,16 +197,19 @@ class ExportCommand {
 			return;
 		}
 
-		$items = array_map( function ( $export ) {
-			return array(
-				'job_id'     => $export[ 'job_id' ] ?? '',
-				'folder_id'  => $export[ 'folder_id' ] ?? '',
-				'status'     => $export[ 'status' ] ?? '',
-				'file_name'  => $export[ 'file_name' ] ?? '',
-				'file_size'  => isset( $export[ 'file_size' ] ) ? size_format( (int) $export[ 'file_size' ] ) : '',
-				'created_at' => $export[ 'created_at' ] ?? '',
-			);
-		}, $exports );
+		$items = array_map(
+			function ( $export ) {
+				return array(
+					'job_id'     => $export['job_id'] ?? '',
+					'folder_id'  => $export['folder_id'] ?? '',
+					'status'     => $export['status'] ?? '',
+					'file_name'  => $export['file_name'] ?? '',
+					'file_size'  => isset( $export['file_size'] ) ? size_format( (int) $export['file_size'] ) : '',
+					'created_at' => $export['created_at'] ?? '',
+				);
+			},
+			$exports
+		);
 
 		$format = Utils\get_flag_value( $assoc_args, 'format', 'table' );
 
@@ -263,18 +266,21 @@ class ExportCommand {
 					$parts[] = $ancestor->name;
 				}
 			}
-			$parts[]                      = $term->name;
+			$parts[]                    = $term->name;
 			$path_map[ $term->term_id ] = implode( '/', $parts );
 		}
 
-		$items = array_map( function ( $term ) use ( $path_map ) {
-			return array(
-				'id'    => $term->term_id,
-				'name'  => $term->name,
-				'path'  => $path_map[ $term->term_id ] ?? $term->name,
-				'count' => $term->count,
-			);
-		}, $terms );
+		$items = array_map(
+			function ( $term ) use ( $path_map ) {
+				return array(
+					'id'    => $term->term_id,
+					'name'  => $term->name,
+					'path'  => $path_map[ $term->term_id ] ?? $term->name,
+					'count' => $term->count,
+				);
+			},
+			$terms
+		);
 
 		$format = Utils\get_flag_value( $assoc_args, 'format', 'table' );
 

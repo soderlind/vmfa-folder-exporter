@@ -19,47 +19,83 @@ use VmfaFolderExporter\Plugin;
  */
 class SettingsTab extends AbstractSettingsTab {
 
-	/** @inheritDoc */
+	/**
+	 * Get the settings tab slug.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_tab_slug(): string {
 		return 'folder-exporter';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the settings tab label.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_tab_label(): string {
 		return __( 'Folder Exporter', 'vmfa-folder-exporter' );
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the plugin text domain.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_text_domain(): string {
 		return 'vmfa-folder-exporter';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the build directory path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_build_path(): string {
 		return VMFA_FOLDER_EXPORTER_PATH . 'build/';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the build directory URL.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_build_url(): string {
 		return VMFA_FOLDER_EXPORTER_URL . 'build/';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the languages directory path.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_languages_path(): string {
 		return VMFA_FOLDER_EXPORTER_PATH . 'languages';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the plugin version.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_plugin_version(): string {
 		return VMFA_FOLDER_EXPORTER_VERSION;
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the JavaScript object name for localized data.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_localized_name(): string {
 		return 'vmfaFolderExporter';
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the data passed to the admin script.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_localized_data(): array {
 		return array(
 			'restUrl' => rest_url( 'vmfa-folder-exporter/v1/' ),
@@ -68,7 +104,11 @@ class SettingsTab extends AbstractSettingsTab {
 		);
 	}
 
-	/** @inheritDoc */
+	/**
+	 * Get the capability required to access the settings page.
+	 *
+	 * @inheritDoc
+	 */
 	protected function get_menu_capability(): string {
 		return 'upload_files';
 	}
